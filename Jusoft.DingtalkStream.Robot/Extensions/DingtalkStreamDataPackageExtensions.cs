@@ -1,4 +1,4 @@
-﻿using Jusoft.DingtalkStream.Robot;
+using Jusoft.DingtalkStream.Robot;
 
 using System;
 using System.Collections.Generic;
@@ -20,6 +20,17 @@ namespace Jusoft.DingtalkStream.Core
         {
             var jsonDoc = JsonDocument.Parse(dataPackage.Data);
             return new ReceivedRobotMessage(jsonDoc.RootElement);
+        }
+
+        /// <summary>
+        /// 获取互动卡片回调消息数据
+        /// </summary>
+        /// <param name="dataPackage"></param>
+        /// <returns></returns>
+        public static ReceivedRobotMessage.InteractiveCardContent GetCardCallbackMessageData(this DingtalkStreamDataPackage dataPackage)
+        {
+            var jsonDoc = JsonDocument.Parse(dataPackage.Data);
+            return new ReceivedRobotMessage.InteractiveCardContent(jsonDoc.RootElement);
         }
     }
 }

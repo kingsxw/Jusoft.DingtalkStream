@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -394,6 +394,64 @@ namespace Jusoft.DingtalkStream.Robot
             stream.Seek(0, SeekOrigin.Begin);
 
             return DingtalkStreamUtilities.CreateReply_Callback_MessageData(Encoding.UTF8.GetString(stream.ToArray()));
+        }
+
+        #endregion
+
+        #region 创建互动卡片回调响应消息的辅助方法
+
+        /// <summary>
+        /// 创建互动卡片回调响应消息数据
+        /// </summary>
+        /// <param name="cardParamMap">卡片参数映射，用于更新卡片变量</param>
+        /// <returns></returns>
+        public static async Task<string> CreateInteractiveCardCallbackResponse(Dictionary<string, string> cardParamMap)
+        {
+            using var stream = new MemoryStream();
+            using var writer = new Utf8JsonWriter(stream);
+
+            writer.WriteStartObject();
+
+            writer.WritePropertyName("cardData");
+            writer.WriteStartObject();
+
+            writer.WritePropertyName("cardParamMap");
+            writer.WriteStartObject();
+
+            if (cardParamMap != null)
+            {
+                foreach (var kvp in cardParamMap)
+                {
+                    writer.WriteString(kvp.Key, kvp.Value);
+                }
+            }
+
+            writer.WriteEndObject();
+            writer.WriteEndObject();
+
+            writer.WriteEndObject();
+            await writer.FlushAsync();
+            stream.Seek(0, SeekOrigin.Begin);
+
+            return Encoding.UTF8.GetString(stream.ToArray());
+        }
+
+        /// <summary>
+        /// 创建互动卡片回调响应消息数据（简化版本，使用元组）
+        /// </summary>
+        /// <param name="cardParams">卡片参数，如 ("status", "已同意"), ("title", "新的标题")</param>
+        /// <returns></returns>
+        public static async Task<string> CreateInteractiveCardCallbackResponse(params (string key, string value)[] cardParams)
+        {
+            var cardParamMap = new Dictionary<string, string>();
+            if (cardParams != null)
+            {
+                foreach (var param in cardParams)
+                {
+                    cardParamMap[param.key] = param.value;
+                }
+            }
+            return await CreateInteractiveCardCallbackResponse(cardParamMap);
         }
 
         #endregion

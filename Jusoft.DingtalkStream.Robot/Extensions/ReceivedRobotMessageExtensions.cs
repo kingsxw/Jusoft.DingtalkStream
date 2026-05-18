@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
@@ -179,5 +179,60 @@ namespace Jusoft.DingtalkStream.Robot
             }
             return null;
         }
+
+        #region 互动卡片回调相关扩展方法
+
+        /// <summary>
+        /// 获取卡片参数映射
+        /// </summary>
+        /// <param name="cardMessage"></param>
+        /// <returns></returns>
+        public static Dictionary<string, string> GetCardParamMap(this ReceivedRobotMessage.InteractiveCardContent cardMessage)
+        {
+            if (!cardMessage.Payload.TryGetProperty("cardParamMap", out var cardParamMapElement))
+            {
+                return new Dictionary<string, string>();
+            }
+
+            var result = new Dictionary<string, string>();
+            foreach (var property in cardParamMapElement.EnumerateObject())
+            {
+                result[property.Name] = property.Value.GetString();
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// 获取指定名称的卡片参数
+        /// </summary>
+        /// <param name="cardMessage"></param>
+        /// <param name="paramName">参数名称</param>
+        /// <returns></returns>
+        public static string GetCardParam(this ReceivedRobotMessage.InteractiveCardContent cardMessage, string paramName)
+        {
+            if (!cardMessage.Payload.TryGetProperty("cardParamMap", out var cardParamMapElement))
+            {
+                return null;
+            }
+
+            if (cardParamMapElement.TryGetProperty(paramName, out var value))
+            {
+                return value.GetString();
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 获取回调的动作值（如 accept, reject 等用户在卡片中配置的参数值）
+        /// </summary>
+        /// <param name="cardMessage"></param>
+        /// <param name="actionKey">动作参数名，默认为 "action"</param>
+        /// <returns></returns>
+        public static string GetActionString(this ReceivedRobotMessage.InteractiveCardContent cardMessage, string actionKey = "action")
+        {
+            return cardMessage.GetCardParam(actionKey);
+        }
+
+        #endregion
     }
 }

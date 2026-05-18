@@ -1,4 +1,4 @@
-﻿using Jusoft.DingtalkStream.Core;
+using Jusoft.DingtalkStream.Core;
 using Jusoft.DingtalkStream.Robot;
 
 using Microsoft.Extensions.Logging;
@@ -33,10 +33,44 @@ namespace DingtalkStreamDemo
                     // replyMessageData = await DingtalkStreamUtilities.CreateReplyEventFaildMessageData("自定义失败消息");
                     break;
                 case SubscriptionType.CALLBACK:
+                    // 判断是否卡片回调消息
+                    if (e.Headers.IsCardCallbackTopic())
+                    {
+                        var cardMessage = e.GetCardCallbackMessageData();
 
-                    //! 需要添加 Jusoft.DingtalkStream.Robot 包
+                        logger.LogInformation("收到卡片回调消息");
+                        logger.LogInformation("会话ID: {ConversationId}", cardMessage.ConversationId);
+                        logger.LogInformation("会话类型: {ConversationType}", cardMessage.ConversationType);
+                        logger.LogInformation("卡片消息ID: {CardMessageId}", cardMessage.CardMessageId);
+                        logger.LogInformation("卡片实例ID: {CardInstanceId}", cardMessage.CardInstanceId);
+                        logger.LogInformation("机器人编码: {RobotCode}", cardMessage.RobotCode);
+
+                        var action = cardMessage.GetActionString();
+                        logger.LogInformation("卡片动作: {Action}", action);
+
+                        var cardParams = cardMessage.GetCardParamMap();
+                        if (cardParams != null)
+                        {
+                            foreach (var param in cardParams)
+                            {
+                                logger.LogInformation("卡片参数: {Key} = {Value}", param.Key, param.Value);
+                            }
+                        }
+
+                        var status = "待处理";
+                        if (action == "accept")
+                        {
+                            status = "已同意";
+                        }
+                        else if (action == "reject")
+                        {
+                            status = "被拒绝";
+                        }
+
+                        replyMessageData = await DingtalkStreamRobotUtilities.CreateInteractiveCardCallbackResponse(("status", status));
+                    }
                     // 判断是否机器人回调的消息
-                    if (e.Headers.IsRobotTopic())
+                    else if (e.Headers.IsRobotTopic())
                     {
                         var robotMessage = e.GetRobotMessageData();
 

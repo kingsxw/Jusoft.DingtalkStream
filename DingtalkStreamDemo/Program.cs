@@ -11,37 +11,37 @@ IHost host = Host.CreateDefaultBuilder(args)
             //options.ClientId = "dingXXXXXXXXXXXXXXXXXX";
             //options.ClientSecret = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
 
-            // appsettings.json ÉÏÅäÖÃ
+            // appsettings.json ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             options.ClientId = context.Configuration["ClientId"];
             options.ClientSecret = context.Configuration["ClientSecret"];
 
-            options.AutoReplySystemMessage = true; // ×Ô¶¯»Ø¸´ SYSTEM µÄÏûÏ¢£¨ping,disconnect£©
+            options.AutoReplySystemMessage = true; // ï¿½Ô¶ï¿½ï¿½Ø¸ï¿½ SYSTEM ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½ï¿½ping,disconnectï¿½ï¿½
 
-            // options.UA = "dingtalk-stream-demo"; // À©Õ¹µÄ×Ô¶¨ÒåµÄUA
+            // options.UA = "dingtalk-stream-demo"; // ï¿½ï¿½Õ¹ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½UA
 
-            //options.MaxQueueCount = 1000; // ¶ÓÁÐ×î´ó³¤¶È
-            //options.MaxTaskCount = Environment.ProcessorCount; // ×î´ó²¢ÐÐÈÎÎñÊýÁ¿£¬Ä¬ÈÏÈ¡CPU ºËÐÄÊý
-            //options.RecentExecutionTimeCount = 100; // ¹Û²ìµÄÈÎÎñÖ´ÐÐÊ±¼äµÄ²Î¿¼×î½üÖ´ÐÐµÄÈÎÎñÊý
-            //options.TimeInterval = TimeSpan.FromMinutes(5); // µ¥´Î¼ì²âÐÂÊý¾ÝµÄÊ±¼ä
-            //options.SingleExecuteTimeOut = TimeSpan.FromMinutes(5); // µ¥¸öÈÎÎñÖ´ÐÐ³¬Ê±Ê±¼ä
+            //options.MaxQueueCount = 1000; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ó³¤¶ï¿½
+            //options.MaxTaskCount = Environment.ProcessorCount; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¬ï¿½ï¿½È¡CPU ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+            //options.RecentExecutionTimeCount = 100; // ï¿½Û²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö´ï¿½ÐµÊ±ï¿½ï¿½Ä²Î¿ï¿½ï¿½ï¿½ï¿½Ö´ï¿½Ðµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+            //options.TimeInterval = TimeSpan.FromMinutes(5); // ï¿½ï¿½ï¿½Î¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ýµï¿½Ê±ï¿½ï¿½
+            //options.SingleExecuteTimeOut = TimeSpan.FromMinutes(5); // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö´ï¿½Ð³ï¿½Ê±Ê±ï¿½ï¿½
 
             options.OnStarted = (client) =>
             {
-                Console.WriteLine("¶©ÔÄ³ÌÐòÒÑÆô¶¯¡£");
+                Console.WriteLine("ï¿½ï¿½ï¿½Ä³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
             };
             options.OnStoped = (client , ex) =>
             {
-                // ex : Í£Ö¹µÄÒì³£Ô­Òò
-                Console.WriteLine("¶©ÔÄ³ÌÐòÒÑÍ£Ö¹ÔËÐÐ¡£");
+                // ex : Ö¹Í£ï¿½ï¿½ï¿½ì³£Ô­ï¿½ï¿½
+                Console.WriteLine("ï¿½ï¿½ï¿½Ä³ï¿½ï¿½ï¿½ï¿½ï¿½Ö¹Í£ï¿½ï¿½ï¿½Ð¡ï¿½");
             };
 
-            // options.Subscriptions.Add //  ¶©ÔÄ£¬Ò²¿ÉÒÔÔÚÕâÀïÅäÖÃ
+            // options.Subscriptions.Add //  ï¿½ï¿½ï¿½Ä£ï¿½Ò²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         })
-          .RegisterEventSubscription()  // ×¢²áÊÂ¼þ¶©ÔÄ £¨¿ÉÑ¡£©
-          .RegisterCardInstanceCallback()// ×¢²á¿¨Æ¬»Øµ÷ £¨¿ÉÑ¡£©
-          .RegisterIMRobotMessageCallback()// ×¢²á»úÆ÷ÈËÏûÏ¢»Øµ÷ £¨¿ÉÑ¡£© // ÐèÒªÌí¼Ó Jusoft.DingtalkStream.Robot °ü
-          .AddMessageHandler<DefaultMessageHandler>() //Ìí¼ÓÏûÏ¢´¦Àí·þÎñ
-          .AddHostServices();// Ìí¼ÓÖ÷»ú·þÎñ£¬ÓÃÓÚÆô¶¯ DingtalkStreamClient
+          .RegisterEventSubscription()  // ×¢ï¿½ï¿½ï¿½Â¼ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½
+          .RegisterCardInstanceCallback()// ×¢ï¿½á¿¨Æ¬ï¿½Øµï¿½ ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½
+          .RegisterIMRobotMessageCallback()// ×¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½Øµï¿½ ï¿½ï¿½ï¿½ï¿½Ñ¡ï¿½ï¿½ // ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ Jusoft.DingtalkStream.Robot ï¿½ï¿½
+          .AddMessageHandler<DefaultMessageHandler>() //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+          .AddHostServices();// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ DingtalkStreamClient
 
     })
     .Build();
